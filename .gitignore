@@ -1,0 +1,36 @@
+# Ignora file di cache Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignora ambienti virtuali
+.venv/
+venv/
+env/
+
+# Ignora file di log
+*.log
+
+# Ignora file di configurazione locali
+*.env
+*.ini
+*.cfg
+
+# Ignora database SQLite
+*.sqlite3
+
+# Ignora cartelle di test/coverage
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+
+# Ignora cartelle di build/distribuzione
+build/
+dist/
+*.egg-info/
+
+# Ignora file di editor/IDE
+.vscode/
+.idea/
