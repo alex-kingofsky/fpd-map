@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from loaders.csv_loader import load_csv
-from loaders.xml_loader import load_xml
+from src.loaders.csv_loader import load_csv
+from src.loaders.xml_loader import load_xml
 
 
 # =========================================================
