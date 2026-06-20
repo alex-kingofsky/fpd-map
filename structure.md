@@ -1,27 +1,45 @@
 # Struttura Progetto Consigliata
 
 ```text
-
-src/
+├── assets/
+│   └── icons/
+│       └── marker.svg
 │
-├── main.py
+├── config/
+│   └── settings.json
 │
-├── gui/
-│   └── main_window.py
+├── src/
+│   ├── main.py
+│   │
+│   ├── config/
+│   │   ├── __init__.py
+│   │   └── app_config.py
+│   │
+│   ├── gui/
+│   │   ├── __init__.py
+│   │   └── main_windows.py
+│   │
+│   ├── loaders/
+│   │   ├── __init__.py
+│   │   ├── csv_loader.py
+│   │   ├── xml_loader.py
+│   │   └── loader_factory.py
+│   │
+│   ├── services/
+│   │   ├── __init__.py
+│   │   └── dataframe_service.py
+│   │
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── marker_model.py
+│   │
+│   └── map/
+│       ├── __init__.py
+│       └── map_manager.py
 │
-├── loaders/
-│   ├── csv_loader.py
-│   ├── xml_loader.py
-│   └── loader_factory.py
-│
-├── services/
-│   └── dataframe_service.py
-│
-├── map/
-│   └── map_manager.py
-│
-└── models/
-    └── marker_model.py
+├── requirements.txt
+├── README.md
+└── .gitignore
 
 ```
 
