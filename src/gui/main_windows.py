@@ -20,9 +20,9 @@ from PySide6.QtWebEngineWidgets import QWebEngineView
 # =========================================================
 # IMPORT DAL MIO PROGRAMMA
 # =========================================================
-from src.loaders.loader_factory import load_file
-from src.services.dataframe_service import dataframe_to_markers
-from src.map.map_manager import create_map_html
+from loaders.loader_factory import load_file
+from services.dataframe_service import dataframe_to_markers
+from map.map_manager import create_map_html
 
 
 class MainWindow(QMainWindow):

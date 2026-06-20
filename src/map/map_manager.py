@@ -1,5 +1,5 @@
 import leafmap.foliumap as leafmap
-from src.models.marker_model import Marker
+from models.marker_model import Marker
 
 # =========================================================
 # CREATE MAP HTML
