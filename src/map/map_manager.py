@@ -1,4 +1,5 @@
 import base64
+import json
 from pathlib import Path
 
 import folium
@@ -139,6 +140,144 @@ def add_marker_to_map(mappa, marker: Marker, custom_icon: folium.CustomIcon | No
 
 
 # =========================================================
+# ADD GEOMAN SNAPTOOL
+# =========================================================
+
+def inject_geoman_snap_tools(
+    html: str,
+    map_name: str,
+    markers: list[Marker],
+    config: dict
+) -> str:
+    """
+    Inietta Leaflet-Geoman nell'HTML della mappa.
+
+    Funzionalità:
+    - toolbar per disegnare poligoni
+    - snapping sui marker esistenti
+    - layer snap invisibile basato sulle coordinate dei Marker
+    """
+
+    tools_config = config["tools"]
+
+    if not tools_config.get("geoman_control", False):
+        return html
+
+    snap_distance = tools_config.get("snap_distance", 20)
+
+    snap_to_markers = tools_config.get("snap_to_markers", True)
+
+    marker_points = [
+        {
+            "nome": marker.nome,
+            "lat": marker.lat,
+            "lon": marker.lon
+        }
+        for marker in markers
+        if marker.is_valid()
+    ]
+
+    marker_points_json = json.dumps(marker_points)
+
+    geoman_css = """
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/@geoman-io/leaflet-geoman-free@latest/dist/leaflet-geoman.css"
+    />
+    """
+
+    geoman_js = """
+    <script
+        src="https://unpkg.com/@geoman-io/leaflet-geoman-free@latest/dist/leaflet-geoman.min.js">
+    </script>
+    """
+
+    custom_js = f"""
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {{
+
+        var map = {map_name};
+
+        var snapPoints = {marker_points_json};
+
+        var snapLayer = L.featureGroup().addTo(map);
+
+        if ({str(snap_to_markers).lower()}) {{
+
+            snapPoints.forEach(function(point) {{
+
+                var snapPoint = L.circleMarker(
+                    [point.lat, point.lon],
+                    {{
+                        radius: 3,
+                        color: "#00ffff",
+                        weight: 1,
+                        opacity: 0.4,
+                        fillOpacity: 0.2,
+                        interactive: false,
+                        pmIgnore: false,
+                        snapIgnore: false
+                    }}
+                );
+
+                snapPoint.bindTooltip(point.nome);
+
+                snapPoint.addTo(snapLayer);
+            }});
+        }}
+
+        map.pm.addControls({{
+            position: "topleft",
+
+            drawMarker: false,
+            drawCircleMarker: false,
+            drawPolyline: false,
+            drawRectangle: false,
+            drawCircle: false,
+
+            drawPolygon: true,
+
+            editMode: true,
+            dragMode: false,
+            cutPolygon: false,
+            removalMode: true,
+
+            snappingOption: true
+        }});
+
+        map.pm.setGlobalOptions({{
+            snappable: true,
+            snapDistance: {snap_distance},
+            snapVertex: true,
+            snapSegment: false
+        }});
+
+        map.on("pm:create", function(e) {{
+
+            var geojson = e.layer.toGeoJSON();
+
+            console.log("POLYGON_CREATED", JSON.stringify(geojson));
+
+        }});
+
+    }});
+    </script>
+    """
+
+    html = html.replace(
+        "</head>",
+        geoman_css + "\n" + geoman_js + "\n</head>"
+    )
+
+    html = html.replace(
+        "</body>",
+        custom_js + "\n</body>"
+    )
+
+    return html
+
+
+# =========================================================
 # CREATE MAP HTML
 # =========================================================
 
@@ -233,7 +372,24 @@ def create_map_html(markers: list[Marker] | None = None) -> str:
             pass
 
     # =====================================================
+    # HTML GENERATION
+    # =====================================================
+
+    html = mappa.to_html()
+
+    # =====================================================
+    # GEOMAN SNAP TOOLS
+    # =====================================================
+
+    html = inject_geoman_snap_tools(
+        html=html,
+        map_name=mappa.get_name(),
+        markers=markers or [],
+        config=config
+    )
+
+    # =====================================================
     # RETURN HTML
     # =====================================================
 
-    return mappa.to_html()
+    return html
