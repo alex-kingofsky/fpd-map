@@ -1,6 +1,5 @@
-import folium
-from models.marker_model import Marker
-
+import leafmap.foliumap as leafmap
+from src.models.marker_model import Marker
 
 # =========================================================
 # CREATE MAP HTML
@@ -9,13 +8,33 @@ from models.marker_model import Marker
 def create_map_html(markers: list[Marker] | None = None) -> str:
     """ Crea la mappa Folium e restituisce HTML. """
     # =====================================================
-    # MAP CONFIG
+    # CREATE MAP
     # =====================================================
-    mappa = folium.Map(
-        location=[41.90, 12.49],   # Roma
-        zoom_start=6,
-        tiles="Cartodb dark_matter"
+    mappa = leafmap.Map(
+        center=[41.90, 12.49],   # Roma
+        zoom=6,
+        # controlli principali
+        draw_control=True,
+        measure_control=True,
+        fullscreen_control=True,
+        attribution_control=True,
+        scale_control=True
+
     )
+
+    # =====================================================
+    # BASEMAP DARK
+    # =====================================================
+    # Leafmap supporta diversi basemap.
+    # Se il basemap non fosse disponibile nella tua versione,
+    # la mappa rimane comunque funzionante con quello di default.
+
+    try:
+        mappa.add_basemap(
+            "CartoDB.DarkMatter"
+        )
+    except Exception:
+        pass
 
     # =====================================================
     # ADD MARKERS
@@ -35,20 +54,17 @@ def create_map_html(markers: list[Marker] | None = None) -> str:
             LON: {marker.lon}
             """
 
-            folium.Marker(
+            mappa.add_marker(
                 location=[
                     marker.lat,
                     marker.lon
                 ],
-
                 popup=popup_text,
-
                 tooltip=marker.nome
-
-            ).add_to(mappa)
+            )
 
     # =====================================================
     # RETURN HTML
     # =====================================================
 
-    return mappa.get_root().render()
+    return mappa.to_html()
