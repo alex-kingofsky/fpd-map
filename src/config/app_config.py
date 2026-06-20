@@ -31,20 +31,20 @@ DEFAULT_CONFIG = {
         "icon_path": "assets/icons/marker.svg",
         "icon_width": 32,
         "icon_height": 32,
-        "icon_anchor_x": 16,
+        "icon_anchor_x": 32,
         "icon_anchor_y": 32,
         "popup_anchor_x": 0,
         "popup_anchor_y": -32
     },
     "tools": {
-        "draw_control": True,
-        "measure_control": True,
-        "fullscreen_control": True,
-        "zoom_control": True,
-        "scale_control": True,
-        "attribution_control": True,
-        "minimap": True,
-        "layer_control": True
+        "draw_control": False,
+        "measure_control": False,
+        "fullscreen_control": False,
+        "zoom_control": False,
+        "scale_control": False,
+        "attribution_control": False,
+        "minimap": False,
+        "layer_control": False
     }
 }
 
