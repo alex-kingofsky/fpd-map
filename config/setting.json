@@ -1,0 +1,27 @@
+{
+    "map": {
+        "center_lat": 41.90,
+        "center_lon": 12.49,
+        "zoom": 6,
+        "basemap": "CartoDB.DarkMatter"
+    },
+    "marker": {
+        "icon_path": "assets/icons/marker.svg",
+        "icon_width": 32,
+        "icon_height": 32,
+        "icon_anchor_x": 32,
+        "icon_anchor_y": 32,
+        "popup_anchor_x": 0,
+        "popup_anchor_y": -32
+    },
+    "tools": {
+        "draw_control": true,
+        "measure_control": true,
+        "fullscreen_control": true,
+        "zoom_control": true,
+        "scale_control": true,
+        "attribution_control": true,
+        "minimap": true,
+        "layer_control": true
+    }
+}
