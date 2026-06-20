@@ -16,9 +16,9 @@
     },
     "tools": {
         "draw_control": true,
-        "measure_control": true,
+        "measure_control": false,
         "fullscreen_control": true,
-        "zoom_control": true,
+        "zoom_control": false,
         "scale_control": true,
         "attribution_control": true,
         "minimap": true,
